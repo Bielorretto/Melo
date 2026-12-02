@@ -347,8 +347,6 @@ h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
     var base = countBefore(p.b[0].start);
     var vals = p.b.map(function (b) { return countBefore(Math.min(b.end, NOW + 1)); });
     var end = vals[n - 1];
-    var start = base > 0 ? base : vals[0];
-    var pct = start > 0 ? Math.round(((end - start) / start) * 100) : null;
 
     var low = base === 0 ? 0 : Math.max(0, base - 1);
     var step = Math.max(1, Math.ceil((end + 1 - low) / 4));
@@ -370,16 +368,31 @@ h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
     $("depthRect").setAttribute("height", Math.max(1, H - topY).toFixed(1));
 
     // En-tête
-    var evo = pct === null ? "—" : (pct >= 0 ? "+" : "") + pct + " %";
+    // Gros chiffre : un nombre d'utilisateurs, jamais un % (impossible depuis 0).
+    // MAX → total ; autres périodes → nouveaux arrivés, % seulement s'il y avait une base.
+    var added = end - base, evo, detail;
+    var plural = function (k) { return k > 1 ? "s" : ""; };
+    if (period === "max") {
+      evo = String(end);
+      detail = end === 0 ? "aucun utilisateur pour l’instant"
+        : "utilisateur" + plural(end) + " depuis le " + fmt(firsts[0], { day: "numeric", month: "long", year: "numeric" });
+    } else {
+      evo = "+" + added;
+      if (added === 0) {
+        detail = "aucun nouvel utilisateur " + p.label + " · toujours " + end;
+      } else {
+        detail = (added > 1 ? "nouveaux utilisateurs " : "nouvel utilisateur ") + p.label + " · de " + base + " à " + end;
+        if (base > 0) detail += " (+" + Math.round((added / base) * 100) + " %)";
+      }
+    }
     $("evolution").textContent = evo;
     $("evolution").setAttribute("data-text", evo);
-    var added = end - base;
-    $("evolutionLabel").textContent = added + " nouveau" + (added > 1 ? "x" : "") + " " + p.label + " · " + end + " au total";
+    $("evolutionLabel").textContent = detail;
     $("subtitle").textContent = "total cumulé, " + p.unit;
     $("pointLegend").textContent = n <= 13 ? "Un point = " + p.point : "Dernier point";
     $("bubbleLegend").textContent = String(end);
     $("xTitle").textContent = p.x;
-    $("chartSvg").setAttribute("aria-label", "Total d’utilisateurs " + p.label + " : de " + start + " à " + end);
+    $("chartSvg").setAttribute("aria-label", "Total d’utilisateurs " + p.label + " : de " + base + " à " + end);
 
     // Graduations
     var ticks = "";
