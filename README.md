@@ -4,7 +4,7 @@ Melo est un testeur maison pour la **Piscine** et le **Common Core** de 42.
 
 Le but : tester ton code **avant la Moulinette**, t'entraîner aux **examens** dans des conditions proches du réel, et avoir un **assistant IA** qui t'explique les sujets sans jamais te donner la solution.
 
-* 🧪 **Moulinette** — teste tes exercices et tes projets (libft, ft_printf, get_next_line, push_swap) et te dit exactement ce qui ne va pas.
+* 🧪 **Moulinette** — teste tes exercices et tes projets (libft, ft_printf, get_next_line, push_swap, et en Python : Cosmic Data, Garden Guardian, Call Me Maybe) et te dit exactement ce qui ne va pas.
 * 📝 **Exam** — simule un examen avec une progression par niveaux.
 * 🤖 **Assistant IA** — t'explique un sujet et répond à tes questions.
 
