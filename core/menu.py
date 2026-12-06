@@ -120,7 +120,7 @@ def _is_python_module(track: str, module: str) -> bool:
         return False
     try:
         from core.project import load_project
-        return load_project(PROJECTS_ROOT / module).get("kind") == "python"
+        return load_project(PROJECTS_ROOT / module).get("kind") in ("python", "llm")
     except Exception:
         return False
 
@@ -128,9 +128,12 @@ def _is_python_module(track: str, module: str) -> bool:
 def _python_module_help(module: str) -> None:
     names = _project_examples(module)
     rows = [
-        ("🧪 test", f"teste tout {module} (grille de correction)"),
+        ("🧪 test", f"teste tout {module} (grille de correction)"
+                    + (" — plusieurs minutes : uv sync + modèle" if module == "call_me_maybe" else "")),
         ("🧪 test <section>", "teste une seule section (" + ", ".join(names) + ")"),
         ("📏 norme", "lance flake8 sur tes fichiers"),
+        *([("⚡ test rendu / readme / code", "seulement les vérifications rapides (sans lancer le modèle)")]
+          if module == "call_me_maybe" else []),
         ("🔙 retour", "revenir au menu précédent"),
         ("📄 help", "réaffiche cette aide"),
         ("🚪 quit", "quitte Melo"),

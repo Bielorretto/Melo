@@ -1031,6 +1031,9 @@ def run_project(project_dir: Path, student_dir: Path, only: Optional[str] = None
     if project.get("kind") == "python":  # module Python (Pydantic...) : testé à part
         from core.python_module import run_python_module
         return run_python_module(project_dir, student_dir, only)
+    if project.get("kind") == "llm":  # Call Me Maybe : lancé avec uv et le modèle
+        from core.call_me_maybe import run_call_me_maybe
+        return run_call_me_maybe(project_dir, student_dir, only)
 
     if not student_dir.is_dir():
         print(f"{RED}Dossier introuvable : {student_dir}{RESET}")

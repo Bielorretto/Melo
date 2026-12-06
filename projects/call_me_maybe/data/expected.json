@@ -1,0 +1,163 @@
+[
+  {
+    "prompt": "What is the sum of 12 and 30?",
+    "name": "fn_add_numbers",
+    "parameters": {
+      "a": 12,
+      "b": 30
+    }
+  },
+  {
+    "prompt": "Add 2.5 and 7.25",
+    "name": "fn_add_numbers",
+    "parameters": {
+      "a": 2.5,
+      "b": 7.25
+    }
+  },
+  {
+    "prompt": "What is the sum of -15 and 4?",
+    "name": "fn_add_numbers",
+    "parameters": {
+      "a": -15,
+      "b": 4
+    }
+  },
+  {
+    "prompt": "Multiply 6 by 7",
+    "name": "fn_multiply_numbers",
+    "parameters": {
+      "a": 6,
+      "b": 7
+    }
+  },
+  {
+    "prompt": "What is 1000000 times 3?",
+    "name": "fn_multiply_numbers",
+    "parameters": {
+      "a": 1000000,
+      "b": 3
+    }
+  },
+  {
+    "prompt": "Greet Fiona",
+    "name": "fn_greet",
+    "parameters": {
+      "name": "Fiona"
+    }
+  },
+  {
+    "prompt": "Say hello to marvin",
+    "name": "fn_greet",
+    "parameters": {
+      "name": "marvin"
+    }
+  },
+  {
+    "prompt": "Reverse the string 'melo'",
+    "name": "fn_reverse_string",
+    "parameters": {
+      "s": "melo"
+    }
+  },
+  {
+    "prompt": "Reverse 'abc def'",
+    "name": "fn_reverse_string",
+    "parameters": {
+      "s": "abc def"
+    }
+  },
+  {
+    "prompt": "What is the square root of 81?",
+    "name": "fn_get_square_root",
+    "parameters": {
+      "a": 81
+    }
+  },
+  {
+    "prompt": "Calculate the square root of 2",
+    "name": "fn_get_square_root",
+    "parameters": {
+      "a": 2
+    }
+  },
+  {
+    "prompt": "Convert 100 degrees Celsius to Fahrenheit",
+    "name": "fn_celsius_to_fahrenheit",
+    "parameters": {
+      "celsius": 100
+    }
+  },
+  {
+    "prompt": "Convert -40 C to Fahrenheit",
+    "name": "fn_celsius_to_fahrenheit",
+    "parameters": {
+      "celsius": -40
+    }
+  },
+  {
+    "prompt": "How many words are in 'the quick brown fox'?",
+    "name": "fn_count_words",
+    "parameters": {
+      "text": "the quick brown fox"
+    }
+  },
+  {
+    "prompt": "Is 42 an even number?",
+    "name": "fn_is_even",
+    "parameters": {
+      "n": 42
+    }
+  },
+  {
+    "prompt": "Is 7 even?",
+    "name": "fn_is_even",
+    "parameters": {
+      "n": 7
+    }
+  },
+  {
+    "prompt": "Send an urgent email to bob@example.com with subject 'Server down'",
+    "name": "fn_send_email",
+    "parameters": {
+      "to": "bob@example.com",
+      "subject": "Server down",
+      "urgent": true
+    }
+  },
+  {
+    "prompt": "Send a non-urgent email to alice@42.fr with subject 'Hello'",
+    "name": "fn_send_email",
+    "parameters": {
+      "to": "alice@42.fr",
+      "subject": "Hello",
+      "urgent": false
+    }
+  },
+  {
+    "prompt": "Replace all digits in 'abc123def' with X",
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+      "source_string": "abc123def",
+      "regex": [
+        "\\d",
+        "\\d+",
+        "[0-9]",
+        "[0-9]+"
+      ],
+      "replacement": "X"
+    }
+  },
+  {
+    "prompt": "Substitute the word 'dog' with 'cat' in 'my dog is a good dog'",
+    "name": "fn_substitute_string_with_regex",
+    "parameters": {
+      "source_string": "my dog is a good dog",
+      "regex": [
+        "dog",
+        "\\bdog\\b"
+      ],
+      "replacement": "cat"
+    }
+  }
+]

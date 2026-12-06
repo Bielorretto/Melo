@@ -1,0 +1,42 @@
+# Projet Python du Common Core : Call Me Maybe (function calling, décodage contraint) — v1.2
+# Utilisé par core/call_me_maybe.py. Les tests suivent la grille de correction :
+#   rendu    Q1 Q2 (structure, Makefile, pyproject.toml / uv.lock, llm_sdk, data/input)
+#   readme   chapitre VI du sujet
+#   code     Q1 Q6 Q9 (décodage contraint, pydantic, imports interdits, accès privés au SDK)
+#   qualite  flake8 (pas de mypy, comme pour les modules Python de Melo)
+#   sortie   Q2 Q4 Q8 (uv sync, lancement réel, JSON et schéma, temps < 5 min)
+#   precision Q5 Q8 (choix de la fonction et arguments >= 90 % sur le jeu de Melo)
+#   erreurs  Q3 Q7 (fichiers absents, JSON invalide, définitions vides, prompts limites)
+# La question 10 (moulinette de l'évaluation) n'est pas reproduite : Melo utilise son propre jeu
+# de tests (data/), différent de celui du sujet, avec les réponses attendues.
+
+name: call_me_maybe
+kind: llm
+# Fichier qui permet à Melo de reconnaître le projet (détection automatique).
+header: src/__main__.py
+
+sections: [rendu, readme, code, qualite, sortie, precision, erreurs]
+
+# Bibliothèques autorisées dans src/ en plus de la bibliothèque standard.
+allowed_imports: [numpy, pydantic, pydantic_core, llm_sdk, src]
+model: Qwen/Qwen3-0.6B
+# sha256 de llm_sdk/__init__.py fourni avec le sujet (attachments_project_ai).
+llm_sdk_sha256: 1638cfe1b23c7166a026e668aecb5be21b79a4d3c18bbf1e40dc09d2a36f2311
+makefile_rules: [install, run, debug, clean, lint]
+lint_flags: [--warn-return-any, --warn-unused-ignores, --ignore-missing-imports,
+             --disallow-untyped-defs, --check-untyped-defs]
+readme_sections:
+  Description: [description]
+  Instructions: [instruction]
+  Resources: [resource]
+  Algorithm explanation: [algorithm, constrained decoding]
+  Design decisions: [design]
+  Performance analysis: [performance]
+  Challenges faced: [challenge]
+  Testing strategy: [test]
+  Example usage: [example, usage]
+# Secondes : temps max du sujet, et timeout des lancements.
+time_limit: 300
+run_timeout: 900
+error_timeout: 300
+accuracy: 0.9

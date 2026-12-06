@@ -1,0 +1,62 @@
+[
+  {
+    "prompt": "What is the sum of 12 and 30?"
+  },
+  {
+    "prompt": "Add 2.5 and 7.25"
+  },
+  {
+    "prompt": "What is the sum of -15 and 4?"
+  },
+  {
+    "prompt": "Multiply 6 by 7"
+  },
+  {
+    "prompt": "What is 1000000 times 3?"
+  },
+  {
+    "prompt": "Greet Fiona"
+  },
+  {
+    "prompt": "Say hello to marvin"
+  },
+  {
+    "prompt": "Reverse the string 'melo'"
+  },
+  {
+    "prompt": "Reverse 'abc def'"
+  },
+  {
+    "prompt": "What is the square root of 81?"
+  },
+  {
+    "prompt": "Calculate the square root of 2"
+  },
+  {
+    "prompt": "Convert 100 degrees Celsius to Fahrenheit"
+  },
+  {
+    "prompt": "Convert -40 C to Fahrenheit"
+  },
+  {
+    "prompt": "How many words are in 'the quick brown fox'?"
+  },
+  {
+    "prompt": "Is 42 an even number?"
+  },
+  {
+    "prompt": "Is 7 even?"
+  },
+  {
+    "prompt": "Send an urgent email to bob@example.com with subject 'Server down'"
+  },
+  {
+    "prompt": "Send a non-urgent email to alice@42.fr with subject 'Hello'"
+  },
+  {
+    "prompt": "Replace all digits in 'abc123def' with X"
+  },
+  {
+    "prompt": "Substitute the word 'dog' with 'cat' in 'my dog is a good dog'"
+  }
+]
