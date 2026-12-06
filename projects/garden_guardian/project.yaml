@@ -1,0 +1,34 @@
+# Module Python du Common Core : Garden Guardian (exceptions) — en.subject-3.pdf
+# Utilisé par core/python_module.py. Les tests suivent la grille de correction :
+#   Q1 rendu, Q2 qualite (flake8, Python 3.10+, pas de crash), Q3 ex0, Q4 ex1, Q5 ex2,
+#   Q6 ex3, Q7 ex4, imports.
+# Comme pour les autres modules Python de Melo : pas de vérification des type hints
+# (ni mypy), ni du nommage, ni des fonctions built-in autorisées ; seuls les imports
+# sont contrôlés.
+
+name: garden_guardian
+kind: python
+# Fichier qui permet à Melo de reconnaître le module (détection automatique).
+header: ex0/ft_first_exception.py
+
+sections: [rendu, ex0, ex1, ex2, ex3, ex4, imports, qualite]
+
+# Le sujet n'autorise aucune bibliothèque ; typing est toléré (annotations seulement).
+allowed_imports: [typing]
+
+exercises:
+  ex0:
+    file: ex0/ft_first_exception.py
+    check: checks/ex0.py
+  ex1:
+    file: ex1/ft_raise_exception.py
+    check: checks/ex1.py
+  ex2:
+    file: ex2/ft_different_errors.py
+    check: checks/ex2.py
+  ex3:
+    file: ex3/ft_custom_errors.py
+    check: checks/ex3.py
+  ex4:
+    file: ex4/ft_finally_block.py
+    check: checks/ex4.py
