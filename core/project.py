@@ -1028,6 +1028,9 @@ def run_project(project_dir: Path, student_dir: Path, only: Optional[str] = None
     if project.get("kind") == "program":  # push_swap : un programme, testé à part
         from core.push_swap import run_push_swap
         return run_push_swap(project_dir, student_dir, only)
+    if project.get("kind") == "python":  # module Python (Pydantic...) : testé à part
+        from core.python_module import run_python_module
+        return run_python_module(project_dir, student_dir, only)
 
     if not student_dir.is_dir():
         print(f"{RED}Dossier introuvable : {student_dir}{RESET}")

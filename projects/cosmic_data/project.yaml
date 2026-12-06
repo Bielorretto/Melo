@@ -1,0 +1,47 @@
+# Module Python du Common Core : Cosmic Data (Pydantic v2) — en.subject-16.pdf
+# Utilisé par core/python_module.py. Les tests suivent la grille de correction :
+#   Q1 rendu, Q2-3 ex0, Q4-5 ex1, Q6-7 ex2, Q8 qualite (flake8), Q9 pydantic, imports.
+# Comme pour les autres modules Python de Melo : pas de vérification des type hints
+# (ni mypy) ni du nommage ; seuls les imports sont contrôlés.
+
+name: cosmic_data
+kind: python
+# Fichier qui permet à Melo de reconnaître le module (détection automatique).
+header: ex0/space_station.py
+# Paquet pip à installer dans le venv de l'élève (les tests en ont besoin).
+requires: pydantic
+
+sections: [rendu, ex0, ex1, ex2, pydantic, imports, qualite]
+
+# Sujet 3.1 / 3.3 : pydantic + modules standards (json, csv, datetime, etc.).
+allowed_imports: [pydantic, typing, datetime, enum, json, csv]
+
+exercises:
+  ex0:
+    file: ex0/space_station.py
+    check: checks/ex0.py
+    models:
+      SpaceStation:
+        field_calls: [station_id, name, crew_size, power_level, oxygen_level, notes]
+        optional: [notes]
+    try_models: [SpaceStation]
+  ex1:
+    file: ex1/alien_contact.py
+    check: checks/ex1.py
+    models:
+      AlienContact:
+        field_calls: [contact_id, location, signal_strength, duration_minutes,
+                      witness_count, message_received]
+        optional: [message_received]
+    model_validator: [AlienContact]
+    try_models: [AlienContact]
+  ex2:
+    file: ex2/space_crew.py
+    check: checks/ex2.py
+    models:
+      CrewMember:
+        field_calls: [member_id, name, age, specialization, years_experience]
+      SpaceMission:
+        field_calls: [mission_id, mission_name, destination, duration_days, crew, budget_millions]
+    model_validator: [SpaceMission]
+    try_models: [SpaceMission, CrewMember]

@@ -115,7 +115,39 @@ def _project_examples(module: str) -> List[str]:
         return []
 
 
+def _is_python_module(track: str, module: str) -> bool:
+    if track != COMMON_CORE:
+        return False
+    try:
+        from core.project import load_project
+        return load_project(PROJECTS_ROOT / module).get("kind") == "python"
+    except Exception:
+        return False
+
+
+def _python_module_help(module: str) -> None:
+    names = _project_examples(module)
+    rows = [
+        ("🧪 test", f"teste tout {module} (grille de correction)"),
+        ("🧪 test <section>", "teste une seule section (" + ", ".join(names) + ")"),
+        ("📏 norme", "lance flake8 sur tes fichiers"),
+        ("🔙 retour", "revenir au menu précédent"),
+        ("📄 help", "réaffiche cette aide"),
+        ("🚪 quit", "quitte Melo"),
+    ]
+    grid = Table.grid(padding=(0, 2))
+    for cmd, desc in rows:
+        grid.add_row(f"[bold]{cmd}[/]", desc)
+    console.print(Panel(grid, title=f"🐍 {module} — commandes 🐍",
+                         border_style="green", expand=False, padding=(0, 2)))
+    console.print(f"[dim]rendu testé : {STUDENT_DIR}/ — Python : ton venv (venv/, .venv/...) "
+                  f"s'il existe[/]")
+
+
 def _module_help(track: str, module: str) -> None:
+    if _is_python_module(track, module):
+        _python_module_help(module)
+        return
     if track == PISCINE:
         rows = [
             ("🧪 test", f"teste tout {module}"),
@@ -177,6 +209,8 @@ def _test_project(module: str, target: Optional[str], strict: bool, no_header: b
 
 def _run_test(track: str, module: str, args: List[str]) -> None:
     allowed = {"-h", "--strict", "-v"} if track == COMMON_CORE else {"-v"}
+    if _is_python_module(track, module):
+        allowed = set()
     flags = [a for a in args if a.startswith("-")]
     targets = [a for a in args if not a.startswith("-")]
 
@@ -227,6 +261,8 @@ def run_module(track: str) -> None:
                 _module_help(track, module)
             elif cmd == "test":
                 _run_test(track, module, args)
+            elif cmd in ("norme", "norm", "norminette", "flake8") and _is_python_module(track, module):
+                _run_test(track, module, ["qualite"])
             elif cmd in ("norme", "norm", "norminette"):
                 from core.norm import run_norme
                 try:
