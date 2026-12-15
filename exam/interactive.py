@@ -2,7 +2,7 @@
 import random
 import sys
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, List, Optional, Tuple
 
 import yaml
 from rich.console import Console
@@ -164,6 +164,123 @@ def _print_current(level: int, exo_name: str, student_dir: Path,
     )
     console.print(Panel(text, border_style="green", expand=False, padding=(0, 2)))
     _show_readme(exo_name, exercises_exam_root)
+
+
+# --------------------------------------------------------------------------- mode hard
+
+
+def show_hard_help() -> None:
+    text = (
+        "[bold]📄 test[/]   compile et teste ton code\n"
+        "[bold]⏭️  skip[/]   passe à l'exercice suivant (compté comme sauté)\n"
+        "[bold]📄 sujet[/]  réaffiche le sujet de l'exercice\n"
+        "[bold]📄 help[/]   réaffiche cette aide\n"
+        "[bold]🔙 retour[/] arrête l'exam (avec le récap)\n"
+        "[bold]📄 quit[/]   quitte Melo"
+    )
+    console.print(Panel(text, title="🔥 Mode hard — commandes", border_style="red",
+                         expand=False, padding=(0, 2)))
+
+
+def _hard_sequence(exam: dict, start_level: int) -> List[Tuple[int, str]]:
+    """Tous les exercices à partir de start_level, niveau par niveau, mélangés
+    dans chaque niveau. Un exercice présent à plusieurs niveaux n'est passé qu'une fois."""
+    seen = set()
+    sequence = []
+    for level in sorted(lv for lv in exam["levels"] if lv >= start_level):
+        names = [n for n in dict.fromkeys(exam["levels"][level]) if n not in seen]
+        random.shuffle(names)
+        seen.update(names)
+        sequence.extend((level, name) for name in names)
+    return sequence
+
+
+def _print_hard_recap(exam: dict, sequence: List[Tuple[int, str]], status: Dict[str, str]) -> None:
+    passed = [n for _, n in sequence if status.get(n) == "ok"]
+    skipped = [n for _, n in sequence if status.get(n) == "skip"]
+    remaining = [n for _, n in sequence if n not in status]
+    lines = [f"[bold]{exam['title']} — mode hard[/]",
+             f"score : [bold green]{len(passed)}[/] / {len(sequence)} réussis", ""]
+    if passed:
+        lines.append("[green]✅ réussis :[/] " + ", ".join(passed))
+    if skipped:
+        lines.append("[yellow]⏭️  sautés :[/] " + ", ".join(skipped))
+    if remaining:
+        lines.append("[dim]⏸️  pas faits :[/] " + ", ".join(remaining))
+    border = "green" if len(passed) == len(sequence) else "yellow"
+    console.print(Panel("\n".join(lines), title="🔥 Récap", border_style=border,
+                         expand=False, padding=(0, 2)))
+
+
+def _run_hard_exam(exam: dict, start_level: int, exercises_exam_root: Path,
+                   rendu_root: Path) -> None:
+    sequence = _hard_sequence(exam, start_level)
+    status: Dict[str, str] = {}  # nom -> "ok" ou "skip"
+    position = 0
+
+    def show_current() -> Path:
+        level, name = sequence[position]
+        in_level = [n for lv, n in sequence if lv == level]
+        student_dir = _ensure_student_files(name, exercises_exam_root, rendu_root)
+        text = (
+            f"🔥 niveau [green]{level}[/] · exo {in_level.index(name) + 1}/{len(in_level)}"
+            f" · [cyan]{position + 1}/{len(sequence)}[/] au total\n"
+            f"exercice [cyan]{name}[/]\n[dim]{student_dir}/[/]"
+        )
+        console.print(Panel(text, border_style="red", expand=False, padding=(0, 2)))
+        _show_readme(name, exercises_exam_root)
+        return student_dir
+
+    show_hard_help()
+    student_dir = show_current()
+
+    while True:
+        try:
+            cmd = console.input("\n[cyan]>[/] ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            cmd = "q"
+
+        if cmd in QUIT:
+            _print_hard_recap(exam, sequence, status)
+            console.print("[yellow]À bientôt ![/]")
+            sys.exit(0)
+        if cmd in BACK:
+            _print_hard_recap(exam, sequence, status)
+            return
+        if cmd == "help":
+            show_hard_help()
+            continue
+        if cmd == "sujet":
+            _show_readme(sequence[position][1], exercises_exam_root)
+            continue
+
+        name = sequence[position][1]
+        if cmd == "skip":
+            status[name] = "skip"
+            console.print(f"[yellow]⏭️  {name} sauté.[/]")
+        elif cmd == "test":
+            results = run_exercise(name, student_dir, exercises_exam_root)
+            if not print_results(name, results):
+                console.print(Panel("[bold red] ❌😥 Certains tests ont échoué.[/] "
+                                    "(skip pour passer)",
+                                    border_style="red", expand=False, padding=(0, 2)))
+                continue
+            status[name] = "ok"
+            console.print(Panel("[bold green] 🎉 Exercice réussi ![/]",
+                                 border_style="green", expand=False, padding=(0, 2)))
+        else:
+            console.print(f"[red]Commande inconnue :[/] '{cmd}' — tape 'help'")
+            continue
+
+        position += 1
+        if position == len(sequence):
+            console.print(Panel(f"[bold green]Mode hard '{exam['title']}' terminé ![/]",
+                                 border_style="green", expand=False, padding=(0, 2)))
+            _print_hard_recap(exam, sequence, status)
+            return
+        if sequence[position][0] != sequence[position - 1][0]:
+            console.print(f"[bold green]⬆ niveau {sequence[position][0]}[/]")
+        student_dir = show_current()
 
 
 def run_interactive_exam(exams_root: Path, exercises_exam_root: Path,
