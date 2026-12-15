@@ -17,6 +17,8 @@ console = Console()
 BACK = ("r", "retour", "back")
 QUIT = ("q", "quit", "exit")
 
+NORMAL, HARD, BROWSE = "normal", "hard", "browse"
+
 
 def _ask(prompt: str) -> str:
     """Lit un choix ; q / Ctrl+D / Ctrl+C quittent Melo."""
@@ -83,17 +85,19 @@ def _choose_exam(exams: Dict[str, dict], track: str) -> Optional[dict]:
 
 
 def _choose_action(exam: dict) -> Optional[int]:
-    """Après le choix de l'exam : 0 = passer l'exam, 1 = voir les exercices, None = retour."""
+    """Après le choix de l'exam : NORMAL, HARD, BROWSE, ou None pour revenir."""
     while True:
-        text = "[cyan]1[/]. 🚀 Passer l'exam\n[cyan]2[/]. 📚 Voir les exercices"
+        text = ("[cyan]1[/]. 🚀 Passer l'exam\n"
+                "[cyan]2[/]. 🔥 Mode hard — tous les exercices, niveau par niveau\n"
+                "[cyan]3[/]. 📚 Voir les exercices")
         console.print(Panel(text, title=f"{exam['icon']} {exam['title']}",
                              border_style="blue", expand=False, padding=(0, 2)))
         choice = _ask("choix (numéro, r pour revenir, q pour quitter) : ").lower()
 
         if choice in BACK:
             return None
-        if choice in ("1", "2"):
-            return int(choice) - 1
+        if choice in ("1", "2", "3"):
+            return (NORMAL, HARD, BROWSE)[int(choice) - 1]
         console.print("[red]Choix invalide.[/]")
 
 
@@ -301,7 +305,7 @@ def run_interactive_exam(exams_root: Path, exercises_exam_root: Path,
             action = _choose_action(exam)
             if action is None:
                 break
-            if action == 1:
+            if action == BROWSE:
                 if browse_exercises(exam, exercises_exam_root) == QUIT_BROWSER:
                     console.print("[yellow]À bientôt ![/]")
                     sys.exit(0)
@@ -309,6 +313,10 @@ def run_interactive_exam(exams_root: Path, exercises_exam_root: Path,
             level = _choose_starting_level(exam)
             if level is not None:
                 break
+
+    if action == HARD:
+        _run_hard_exam(exam, level, exercises_exam_root, rendu_root)
+        return
 
     pool = exam["levels"][level]
     index = random.randrange(len(pool))
