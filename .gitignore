@@ -1,2 +1,4 @@
 .norme_backup/
 .env
+__pycache__/
+*.pyc

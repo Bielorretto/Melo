@@ -97,11 +97,13 @@ def fetch_launches() -> List[dict]:
     try:
         from dotenv import load_dotenv
         load_dotenv(ROOT / ".env")
+        # hors du dépôt : survit à un nouveau clone
+        load_dotenv(Path.home() / ".config" / "melo" / ".env")
     except ImportError:
         pass
     key = (os.environ.get(key_env) or "").strip()
     if not key:
-        raise StatsError(f"clé secrète absente : définis {key_env} (dans ton .env ou en export)")
+        raise StatsError(f"clé secrète absente : définis {key_env} (dans ~/.config/melo/.env, le .env de Melo ou en export)")
 
     rows: List[dict] = []
     start = 0
