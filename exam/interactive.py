@@ -10,6 +10,7 @@ from rich.panel import Panel
 
 from core.report import print_results
 from core.runner import find_exercise, load_manifest, run_exercise
+from exam.browser import QUIT as QUIT_BROWSER, browse_exercises
 
 console = Console()
 
@@ -79,6 +80,21 @@ def _choose_exam(exams: Dict[str, dict], track: str) -> Optional[dict]:
             continue
 
         return ordered[int(choice) - 1]
+
+
+def _choose_action(exam: dict) -> Optional[int]:
+    """Après le choix de l'exam : 0 = passer l'exam, 1 = voir les exercices, None = retour."""
+    while True:
+        text = "[cyan]1[/]. 🚀 Passer l'exam\n[cyan]2[/]. 📚 Voir les exercices"
+        console.print(Panel(text, title=f"{exam['icon']} {exam['title']}",
+                             border_style="blue", expand=False, padding=(0, 2)))
+        choice = _ask("choix (numéro, r pour revenir, q pour quitter) : ").lower()
+
+        if choice in BACK:
+            return None
+        if choice in ("1", "2"):
+            return int(choice) - 1
+        console.print("[red]Choix invalide.[/]")
 
 
 def _choose_starting_level(exam: dict) -> Optional[int]:
@@ -159,13 +175,23 @@ def run_interactive_exam(exams_root: Path, exercises_exam_root: Path,
         console.print(f"[red]Aucun exam {_track_label(track)} dans {exams_root} (*.yaml attendus).[/]")
         return
 
-    while True:
+    level = None
+    while level is None:
         exam = _choose_exam(exams, track)
         if exam is None:
             return
-        level = _choose_starting_level(exam)
-        if level is not None:
-            break
+        while True:
+            action = _choose_action(exam)
+            if action is None:
+                break
+            if action == 1:
+                if browse_exercises(exam, exercises_exam_root) == QUIT_BROWSER:
+                    console.print("[yellow]À bientôt ![/]")
+                    sys.exit(0)
+                continue
+            level = _choose_starting_level(exam)
+            if level is not None:
+                break
 
     pool = exam["levels"][level]
     index = random.randrange(len(pool))
