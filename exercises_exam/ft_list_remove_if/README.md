@@ -1,6 +1,6 @@
 # ft_list_remove_if
 
-Fichiers à rendre : `ft_list_remove_if.c`, `ft_list.h`
+Fichiers à rendre : `ft_list_remove_if.c`
 Autorisé : `free`
 
 Écrivez une fonction `ft_list_remove_if` qui supprime de la liste passée
@@ -14,7 +14,8 @@ Prototype :
 `cmp` prend deux `void *` et retourne 0 quand les deux paramètres sont
 égaux.
 
-Vous devez utiliser le fichier `ft_list.h`, qui contiendra :
+Le fichier `ft_list.h` vous est fourni (il est déposé dans votre dossier de rendu).
+Incluez-le (`#include "ft_list.h"`), vous n'avez pas à le rendre. Il contient :
 
     typedef struct      s_list
     {
