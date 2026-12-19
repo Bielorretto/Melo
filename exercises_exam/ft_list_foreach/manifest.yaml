@@ -3,7 +3,6 @@ tags: ["common_core", "exam_CC_00"]
 
 sources:
   - ft_list_foreach.c
-  - ft_list.h
 
 compile:
   compiler: cc
