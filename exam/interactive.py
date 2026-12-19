@@ -1,5 +1,6 @@
 
 import random
+import shutil
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -138,6 +139,12 @@ def _ensure_student_files(exercise_name: str, exercises_exam_root: Path,
                 f" */\n\n",
                 encoding="utf-8",
             )
+
+    # Headers fournis par le sujet (includes/*.h.melo) : déposés chez l'élève pour qu'il puisse les inclure.
+    for header in (exo_dir / "includes").glob("*.h.melo"):
+        target = student_dir / header.name[:-len(".melo")]
+        if not target.exists():
+            shutil.copy(header, target)
 
     return student_dir
 
